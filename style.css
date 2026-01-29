@@ -1,148 +1,69 @@
-@import url('https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;700&display=swap');
-
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
-
+@import url('https://fonts.googleapis.com/css2?family=Red+Hat+Text:ital,wght@0,300..700;1,300..700&display=swap');
 body {
-    font-family: 'Red Hat Text', sans-serif;
-    font-weight: 700;
+    margin: 0;
+    padding: 0;
+    font-family: "Red Hat Text", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    background-color: hsl(234, 17%, 12%);
+    background-image: url("images/bg-stars.svg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center top; 
+    height: 96vh;
+  }
+footer {
+    position: absolute;
+    margin-bottom: 0;
+    bottom: 0;
+    width: 100%;
+    height: 150px;
+    background-image: url("images/pattern-hills.svg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    z-index: -1;
+}
+.container{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    height: 96vh;
+}
+.top{
+    margin-top: 15vh;
+}
+.top h1{
+    font-size: 25px;
+    color: white;
+    letter-spacing: 5px;
+    font-weight: 600;
+}
+.bottom{
+    display: flex;
+    gap: 10vh;
+    margin-top: 10vh;
+}
+.ddiv{
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    height: 100vh;
-    overflow: hidden;
-    margin: 0;
-    background-image: url('./images/bg-stars.svg');
-    background-color: hsl(234, 17%, 12%);
-
 }
-
-h2 {
-    position: absolute;
-    top: 15%;
-    text-transform: uppercase;
-    text-align: center;
-    color: hsl(0, 0%, 100%);
-    letter-spacing: 6px;
-    margin: 0 16px;
+.ddiv h1{
+    font-size: 50px;
+    color: hsl(345, 95%, 68%);
 }
-
-.countdown {
-    display: flex;
-    gap: 10px;
-    text-align: center;
+.ddiv p{
+    color: hsl(237, 18%, 59%);
+    letter-spacing: 5px;
+    font-weight: 500;
 }
-
-.flip-card {
-    font-size: 2rem;
+.count{
     display: flex;
     flex-direction: column;
-    border-radius: 5px;
-    box-shadow: 0 13px 0 0 black;
-    position: relative;
-}
-
-.top-flip,
-.bottom-flip {
-    position: absolute;
-}
-
-.top-flip {
-    transform-origin: bottom;
-    transform: rotateX(0deg);
-    animation: flip-top 0.5s ease-in forwards;
-}
-
-.bottom-flip {
-    bottom: 0;
-    animation: flip-bottom 0.5s ease-out 0.5s;
-    transform-origin: top;
-    transform: rotateX(90deg);
-}
-
-.top,
-.bottom,
-.top-flip,
-.bottom-flip {
-    height: 33px;
-    width: 80px;
-    padding: 21px 16px;
-    color: hsl(345, 95%, 68%);
-    overflow: hidden;
-    text-align: center;
-}
-
-.top,
-.top-flip {
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
-    border-bottom: 0.5px solid rgba(0, 0, 0, 0.7);
-    background-color: rgb(48, 50, 78);
-}
-
-.bottom,
-.bottom-flip {
-    display: flex;
     justify-content: center;
-    align-items: flex-end;
-    border-bottom-left-radius: 5px;
-    border-bottom-right-radius: 5px;
+    align-items: center;
+    height: 100px;
+    width: 100px;
+    border-radius: 5px;
     background-color: hsl(236, 21%, 26%);
-    box-shadow: 0 2px rgb(71, 83, 115, 0.2) inset;
-}
-
-p {
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    color: hsl(237, 18%, 59%);
-    margin-top: 40px;
-}
-
-
-@keyframes flip-top {
-    to {
-        transform: rotateX(90deg);
-    }
-}
-
-@keyframes flip-bottom {
-    to {
-        transform: rotateX(0deg);
-    }
-}
-
-@media (min-width: 376px) {
-    .flip-card {
-        font-size: 5rem;
-    }
-
-    .countdown {
-        gap: 35px;
-    }
-
-    .top,
-    .bottom,
-    .top-flip,
-    .bottom-flip {
-        height: 80px;
-        width: 150px;
-        padding: 27px 16px;
-    }
-
-    .footer > img {
-        width: 100%;
-    }
-
-    .media>span {
-        margin-right: 25px;
-    }
-
-    .attribution {
-        font-size: 1rem;
-        bottom: 1vw;
-    }
 }

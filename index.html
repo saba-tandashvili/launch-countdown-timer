@@ -2,53 +2,52 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-  
   <title>Frontend Mentor | Launch countdown timer</title>
-
   <link rel="stylesheet" href="style.css">
-  <script src="https://kit.fontawesome.com/ff64e45630.js" crossorigin="anonymous" defer></script>
-  <script src="script.js" defer></script>
 </head>
 <body>
 
-  <h2>We're launching soon</h2>
-
-  <div class="countdown">
-    <div class="days">
-      <div class="flip-card">
-        <div class="top">00</div>
-        <div class="bottom">00</div>
-      </div>
-      <p class="title">Days</p>
+  <div class="container">
+    <div class="top">
+      <h1>WE'RE LAUNCHING SOON</h1>
     </div>
+    <div class="bottom">
 
-    <div class="hours">
-      <div class="flip-card">
-        <div class="top">00</div>
-        <div class="bottom">00</div>
+      <div class="days ddiv">
+        <div class="count">
+          <h1></h1>
+        </div>
+        <p>DAYS</p>
       </div>
-      <p class="title">Hours</p>
-    </div>
 
-    <div class="minutes">
-      <div class="flip-card">
-        <div class="top">00</div>
-        <div class="bottom">00</div>
+      <div class="hours ddiv">
+        <div class="count">
+          <h1></h1>
+        </div>
+        <p>HOURS</p>
       </div>
-      <p class="title">Minutes</p>
-    </div>
 
-    <div class="seconds">
-      <div class="flip-card">
-        <div class="top">00</div>
-        <div class="bottom">00</div>
+      <div class="minutes ddiv">
+        <div class="count">
+          <h1></h1>
+        </div>
+        <p>MINUTES</p>
       </div>
-      <p class="title">Seconds</p>
+
+      <div class="seconds ddiv">
+        <div class="count">
+          <h1></h1>
+        </div>
+        <p>SECONDS</p>
+      </div>
+
     </div>
   </div>
 
+  <footer></footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

@@ -1,59 +1,32 @@
-const countToDate = new Date().setHours(new Date().getHours() + 240);
-let previous;
+const targetDate = new Date().getTime() + 
+((9 * 24 * 60 * 60) + (23 * 60 * 60) + (59 * 60) + 59) * 1000;
 
-setInterval(() => {
-    const timeBetweenDates = Math.floor((countToDate - new Date()) / 1000);
-    if (timeBetweenDates !== previous) {
-        flipAllCards(timeBetweenDates);
-        previous = timeBetweenDates;
-    }
-}, 250);
+function getTimeLeft() {
+  const now = new Date().getTime();
+  const diff = Math.max(0, targetDate - now);
 
-function flipAllCards(time) {
-    const values = [
-        Math.floor(time / 86400),
-        Math.floor((time / 3600) % 24),
-        Math.floor((time / 60) % 60),
-        Math.floor(time % 60)
-    ];
-
-    const selectors = ['.days', '.hours', '.minutes', '.seconds'];
-    
-    selectors.forEach((selector, index) => {
-        flipCard(document.querySelector(selector + ' > .flip-card'), values[index]);
-    });
+  return {
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((diff / (1000 * 60)) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
+    total: diff
+  };
 }
 
-function flipCard(card, time) {
-    time = String(time).padStart(2, '0');
-    if (time === card.querySelector('.top').innerText) return;
+function updateTime() {
+  const { days, hours, minutes, seconds, total } = getTimeLeft();
 
-    const topFlip = document.createElement('div');
-    topFlip.classList.add('top-flip');
-    topFlip.innerText = card.querySelector('.top').innerText;
+  document.querySelector('.days .count h1').textContent = days;
+  document.querySelector('.hours .count h1').textContent = hours;
+  document.querySelector('.minutes .count h1').textContent = minutes;
+  document.querySelector('.seconds .count h1').textContent = seconds;
 
-    const bottomFlip = document.createElement('div');
-    bottomFlip.classList.add('bottom-flip');
-    bottomFlip.innerText = time;
-
-    const topHalf = card.querySelector('.top');
-    const bottomHalf = card.querySelector('.bottom');
-
-    topFlip.addEventListener('animationstart', () => {
-        topHalf.innerText = time;
-    });
-
-    topFlip.addEventListener('animationend', () => {
-        topFlip.remove();
-    });
-
-    bottomFlip.addEventListener('animationend', () => {
-        bottomHalf.innerText = time;
-        bottomFlip.remove();
-    });
-
-    card.appendChild(topFlip);
-    card.appendChild(bottomFlip);
+  if (total > 0) {
+    setTimeout(updateTime, 1000);
+  } else {
+    document.querySelector('.seconds .count h1').textContent = "0";
+  }
 }
 
-
+updateTime();
